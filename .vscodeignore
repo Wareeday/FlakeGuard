@@ -1,0 +1,14 @@
+tests/**
+.github/**
+.vscode/**
+.gitignore
+CONTRIBUTING.md
+media/*.svg
+
+**/__pycache__/**
+examples/**
+action.yml
+media/preview.png
+result.json
+dashboard.html
+.flakeguard/**

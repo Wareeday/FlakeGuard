@@ -1,0 +1,78 @@
+{
+  "name": "flakeguard",
+  "displayName": "FlakeGuard",
+  "publisher": "Wareeday",
+  "version": "0.1.0",
+  "description": "Spot retry flakes, compare JUnit runs and explore test history with a local dashboard. Requires Python 3.10+.",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/Wareeday/FlakeGuard.git",
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#191734",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "main": "./src/extension.js",
+  "categories": [
+    "Testing",
+    "Visualization"
+  ],
+  "keywords": [
+    "junit",
+    "flaky",
+    "ci",
+    "testing",
+    "history"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "scripts": {
+    "test": "python3 -m unittest discover -s tests -v"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "flakeguard.record",
+        "title": "Import JUnit Reports",
+        "category": "FlakeGuard"
+      },
+      {
+        "command": "flakeguard.dashboard",
+        "title": "Open Test Dashboard",
+        "category": "FlakeGuard"
+      },
+      {
+        "command": "flakeguard.summary",
+        "title": "Copy Markdown Summary",
+        "category": "FlakeGuard"
+      }
+    ],
+    "configuration": {
+      "title": "FlakeGuard",
+      "properties": {
+        "flakeguard.scope": {
+          "type": "string",
+          "default": "default",
+          "scope": "resource",
+          "description": "Separate test histories by environment, for example linux-py312."
+        },
+        "flakeguard.window": {
+          "type": "integer",
+          "default": 30,
+          "minimum": 1,
+          "maximum": 1000,
+          "scope": "resource",
+          "description": "Number of recent runs in the dashboard."
+        }
+      }
+    }
+  }
+}

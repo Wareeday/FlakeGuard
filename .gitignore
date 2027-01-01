@@ -1,0 +1,12 @@
+node_modules/
+*.vsix
+*.tgz
+.DS_Store
+.env*
+
+__pycache__/
+.flakeguard/
+*.pyc
+*.sqlite*
+/dashboard.html
+/result.json

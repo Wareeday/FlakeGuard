@@ -1,0 +1,43 @@
+name: Tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.10', '3.13']
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python3 -m unittest discover -s tests -v
+      - uses: ./
+        with:
+          reports: examples/first.xml
+          run-id: initial
+      - uses: ./
+        with:
+          reports: examples/retry.xml
+          run-id: retry
+      - run: |
+          python3 -I src/flakeguard.py report --format json > result.json
+          python3 -c "import json; assert json.load(open('result.json'))['new'] == 2"
+          python3 -I src/flakeguard.py report --format html > dashboard.html
+      - if: matrix.python == '3.13'
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - if: matrix.python == '3.13'
+        run: npx --yes @vscode/vsce@3.6.2 package --no-dependencies
+      - if: matrix.python == '3.13'
+        uses: actions/upload-artifact@v4
+        with:
+          name: flakeguard
+          path: |
+            *.vsix
+            dashboard.html

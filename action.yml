@@ -1,0 +1,37 @@
+name: FlakeGuard JUnit history
+description: Check JUnit reports for inconsistent results and write a GitHub job summary.
+inputs:
+  reports:
+    description: Path to a JUnit file or directory
+    required: true
+  scope:
+    description: Test environment name
+    default: default
+  revision:
+    description: Tested commit
+    default: ${{ github.sha }}
+  run-id:
+    description: Unique ID for the imported result
+    default: ${{ github.run_id }}-${{ github.run_attempt }}
+  fail-on:
+    description: none, new or any
+    default: none
+  window:
+    description: Recent runs to consider
+    default: '30'
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        REPORTS: ${{ inputs.reports }}
+        SCOPE: ${{ inputs.scope }}
+        REVISION: ${{ inputs.revision }}
+        RUN_KEY: ${{ inputs.run-id }}
+        GATE: ${{ inputs.fail-on }}
+        HISTORY: ${{ inputs.window }}
+      run: |
+        set -euo pipefail
+        python3 -I -X utf8 "$GITHUB_ACTION_PATH/src/flakeguard.py" record \
+          --scope="$SCOPE" --run-id="$RUN_KEY" --revision="$REVISION" \
+          --window="$HISTORY" --fail-on="$GATE" -- "$REPORTS" >> "$GITHUB_STEP_SUMMARY"

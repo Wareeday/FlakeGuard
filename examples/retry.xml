@@ -1,0 +1,8 @@
+<testsuite name="Storefront">
+  <testcase classname="Cart" name="saves quantity after reload" time="0.45"/>
+  <testcase classname="Cart" name="applies welcome code" time="0.13"/>
+  <testcase classname="Account" name="signs in with a valid session" time="0.42"/>
+  <testcase classname="Search" name="returns matching SKUs" time="0.9"><failure/></testcase>
+  <testcase classname="Orders" name="loads a saved address" time="1.3"><skipped/></testcase>
+  <testcase classname="Checkout" name="confirms card payment" time="1.78"><flakyFailure/></testcase>
+</testsuite>
